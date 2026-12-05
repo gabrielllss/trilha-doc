@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: trilha-doc
+    runtime: node
+    plan: free
+    region: ohio
+    buildCommand: npm ci --include=dev --prefix backend && npm ci --include=dev --prefix frontend && npm --prefix backend run build && npm --prefix frontend run build
+    startCommand: npm --prefix backend run db:deploy && npm --prefix backend run db:seed:prod && npm --prefix backend start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false

@@ -16,6 +16,18 @@ Sistema web de gestão de negociações imobiliárias na etapa **pós-proposta**
 
 React 18 + Vite + TypeScript no front-end; Node.js + Express + TypeScript na API; PostgreSQL com Prisma para os dados relacionais e MongoDB GridFS para o conteúdo dos documentos; Vitest + Supertest nos testes.
 
+## Hospedagem gratuita pelo GitHub
+
+O arquivo `render.yaml` configura um deploy do app completo pelo Render conectado a este repositório. O Render serve o front-end e a API na mesma origem; o PostgreSQL e o MongoDB ficam em bancos gratuitos externos:
+
+- **Render** para o app (endereço `*.onrender.com`).
+- **Neon** para PostgreSQL. Use a URL de conexão direta em `DATABASE_URL`.
+- **MongoDB Atlas Free** para os arquivos GridFS. Crie um usuário de banco e configure `MONGODB_URI`.
+
+No Render, crie um Blueprint a partir deste repositório e informe as URLs dos dois bancos quando solicitado. O `JWT_SECRET` é gerado pelo Blueprint. O endereço do serviço é usado automaticamente como origem web.
+
+O plano gratuito do Render suspende o serviço após 15 minutos sem tráfego; a primeira visita seguinte pode levar cerca de um minuto para responder. O sistema não deve guardar arquivos no disco local do serviço. Evite liberar o acesso de rede do Atlas para qualquer IP; permita os endereços de saída do Render e use credenciais fortes.
+
 ## Requisitos
 
 - Node.js 20 ou superior
